@@ -234,4 +234,4 @@ Os diagramas da pasta [`docs/`](docs/) podem ser abertos no [draw.io](https://ap
 
 ## 👤 Autoria
 
-Projeto acadêmico desenvolvido por **SEU NOME** — Curso/Disciplina — Instituição, 2026.
+Projeto acadêmico desenvolvido por Matheus — Análise e Desenvolvimento de Sistemas — Unopar, 2026.
