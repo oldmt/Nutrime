@@ -1,0 +1,19 @@
+{
+  "name": "clinica-nutricao",
+  "version": "1.0.0",
+  "description": "Sistema enxuto de gestão de consultas e dietas para uma clínica de nutrição (Node.js + Express + MongoDB)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "mongoose": "^8.8.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

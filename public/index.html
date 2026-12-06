@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica de Nutrição</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Clínica de Nutrição</h1>
+    <nav id="perfis">
+      <button type="button" class="ativo" data-perfil="administrador">Administrador</button>
+      <button type="button" data-perfil="paciente">Paciente</button>
+      <button type="button" data-perfil="nutricionista">Nutricionista</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= ADMINISTRADOR ================= -->
+    <div id="painel-administrador" class="painel">
+      <section>
+        <h2>Cadastrar paciente</h2>
+        <form id="form-paciente">
+          <label for="nome">Nome</label>
+          <input id="nome" placeholder="Nome completo do paciente">
+          <label for="telefone">Telefone</label>
+          <input id="telefone" placeholder="(21) 99999-8888">
+          <button type="submit" class="principal">Cadastrar</button>
+          <div id="msg-paciente" class="msg"></div>
+        </form>
+        <h3>Pacientes cadastrados</h3>
+        <ul id="lista-pacientes"></ul>
+      </section>
+
+      <section>
+        <h2>Consultas da clínica</h2>
+        <div id="msg-admin-consultas" class="msg"></div>
+        <ul id="lista-consultas-admin"></ul>
+      </section>
+    </div>
+
+    <!-- ================= PACIENTE ================= -->
+    <div id="painel-paciente" class="painel" hidden>
+      <section>
+        <h2>Marcar consulta</h2>
+        <label for="sel-paciente-perfil">Paciente</label>
+        <select id="sel-paciente-perfil"></select>
+
+        <form id="form-consulta">
+          <label for="sel-nutri-marcar">Nutricionista</label>
+          <select id="sel-nutri-marcar"></select>
+          <div class="linha">
+            <div><label for="data-consulta">Data</label><input id="data-consulta" type="date"></div>
+            <div><label for="horario-consulta">Horário</label><input id="horario-consulta" type="time"></div>
+          </div>
+          <button type="submit" class="principal">Marcar consulta</button>
+          <div id="msg-consulta" class="msg"></div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Minhas consultas</h2>
+        <ul id="lista-consultas-paciente"></ul>
+        <h3>Minha dieta</h3>
+        <ul id="lista-dietas-paciente"></ul>
+      </section>
+    </div>
+
+    <!-- ================= NUTRICIONISTA ================= -->
+    <div id="painel-nutricionista" class="painel" hidden>
+      <section>
+        <h2>Minhas consultas</h2>
+        <label for="sel-nutri-perfil">Nutricionista</label>
+        <select id="sel-nutri-perfil"></select>
+        <div id="msg-nutri-consultas" class="msg"></div>
+        <ul id="lista-consultas-nutri"></ul>
+      </section>
+
+      <section>
+        <h2>Prescrever dieta</h2>
+        <form id="form-dieta">
+          <label for="sel-paciente-dieta">Paciente</label>
+          <select id="sel-paciente-dieta"></select>
+          <label for="descricao-dieta">Descrição do plano</label>
+          <textarea id="descricao-dieta" rows="4" placeholder="Refeições e orientações..."></textarea>
+          <label for="inicio-dieta">Data de início</label>
+          <input id="inicio-dieta" type="date">
+          <button type="submit" class="principal">Salvar dieta</button>
+          <div id="msg-dieta" class="msg"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Janela usada para adiar (nutricionista) e reagendar (administrador) -->
+  <dialog id="dlg-remarcar">
+    <form id="form-remarcar">
+      <h2 id="titulo-remarcar">Nova data</h2>
+      <div class="linha">
+        <div><label for="nova-data">Data</label><input id="nova-data" type="date"></div>
+        <div><label for="novo-horario">Horário</label><input id="novo-horario" type="time"></div>
+      </div>
+      <div id="msg-remarcar" class="msg"></div>
+      <div class="linha">
+        <button type="button" id="fechar-remarcar">Fechar</button>
+        <button type="submit" class="principal">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
